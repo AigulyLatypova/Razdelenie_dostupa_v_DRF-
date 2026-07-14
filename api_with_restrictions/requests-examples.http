@@ -1,0 +1,66 @@
+# примеры API-запросов
+
+# Исправили https на http
+@baseUrl = http://localhost:8000/api
+
+# ВАЖНО: Вставь сюда свой токен из админки!
+@token = 694a3f45f8d3534ac610cac2496b1ec37a4f2461
+
+# 1. Получение списка объявлений
+GET {{baseUrl}}/advertisements/
+Content-Type: application/json
+
+###
+
+# 2. Создание объявления
+POST {{baseUrl}}/advertisements/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+  "title": "Шкаф IKEA",
+  "description": "Срочно продам отличный шкаф."
+}
+
+###
+
+# 3. Создание черновика (DRAFT)
+POST {{baseUrl}}/advertisements/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+  "title": "Стол дубовый",
+  "description": "Еще не решил продавать или нет.",
+  "status": "DRAFT"
+}
+
+###
+
+# 4. Попытка поменять объявление (замени 1 на ID существующего объявления)
+PATCH {{baseUrl}}/advertisements/1/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+  "status": "CLOSED"
+}
+
+###
+
+# 5. Фильтрация по создателю (замени 1 на свой ID пользователя)
+GET {{baseUrl}}/advertisements/?creator=1
+Content-Type: application/json
+
+###
+
+# 6. Фильтрация по статусу
+GET {{baseUrl}}/advertisements/?status=CLOSED
+Content-Type: application/json
+
+###
+
+# 7. Добавление объявления в избранное (замени 1 на нужный ID)
+POST {{baseUrl}}/advertisements/1/favorite/
+Content-Type: application/json
+Authorization: Token {{token}}
